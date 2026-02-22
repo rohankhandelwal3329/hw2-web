@@ -2,4 +2,5 @@ Name: Rohan Khandelwal
 Home-Work 2
 Live URL: https://codd.cs.gsu.edu/~rkhandelwal2/WP/HW/HW2/joker.html
 GitHub: https://github.com/rohankhandelwal3329/hw2-web
-Notes: All requirements completed and validated.
+GitHub Live URL: https://rohankhandelwal3329.github.io/hw2-web/joker.html
+Notes: All requirements completed and validated. Some Items not visible on codd server so also added Github live URL.
