@@ -1,0 +1,5 @@
+Name: Rohan Khandelwal
+Class-Work 2
+Live URL: https://codd.cs.gsu.edu/~rkhandelwal2/WP/HW/HW2/joker.html
+GitHub: https://github.com/rohankhandelwal3329/web-hw2 
+Notes: All requirements completed and validated.

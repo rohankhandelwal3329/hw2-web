@@ -1,0 +1,515 @@
+/* Joker: Folie à Deux - Movie Review Page */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font: 8pt Verdana, Tahoma, sans-serif;
+    background-color: #f2f2f2;
+    color: #2d2d2d;
+}
+
+/* Banner - match content width, natural height */
+#banner {
+    width: 800px;
+    margin: 0 auto;
+    margin-bottom: 10px;
+}
+
+#banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Page wrapper - centered */
+#page {
+    width: 800px;
+    margin: 0 auto;
+    overflow: hidden;
+}
+
+/* Left content area - 550px */
+#content {
+    float: left;
+    width: 550px;
+    background-color: #ffffff;
+    display: flex;
+    align-items: flex-start;
+    border: 2px solid #8b0000;
+    border-radius: 12px;
+    overflow: hidden;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+/* Left panel: rating + posters */
+#left-panel {
+    width: 230px;
+    padding: 8px;
+    background-color: #ffffff;
+}
+
+/* Rating Badge - centered */
+#rating-badge {
+    margin-bottom: 8px;
+    text-align: center;
+}
+
+#rating-badge img {
+    width: 200px;
+    height: auto;
+}
+
+/* Posters - 2 rows x 3 */
+#posters {
+    overflow: hidden;
+}
+
+.poster {
+    float: left;
+    width: 66px;
+    margin-right: 4px;
+    margin-bottom: 6px;
+    text-align: center;
+}
+
+.poster:nth-child(3n) {
+    margin-right: 0;
+}
+
+.poster img {
+    width: 64px;
+    height: 90px;
+    object-fit: cover;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.poster span {
+    display: block;
+    font-size: 5pt;
+    font-weight: bold;
+    color: #333;
+    margin-top: 2px;
+}
+
+/* Reviews - grid layout for aligned rows */
+#reviews {
+    flex: 1;
+    align-self: stretch;
+    background: url(assets/background.png) repeat;
+    padding: 10px 1px 25px 10px;
+    display: grid;
+    grid-template-columns: 47% 47%;
+    grid-auto-rows: auto;
+    gap: 2%;
+    margin-right: 10px;
+    border-radius: 12px;
+}
+
+.review-box {
+    background-color: #ffffff;
+    padding: 6px;
+    border-radius: 8px;
+    box-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+    border-left: 3px solid #8b0000;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.review-box:hover {
+    transform: scale(1.03);
+    box-shadow: 4px 4px 14px rgba(139, 0, 0, 0.4);
+}
+
+.quote {
+    font-weight: bold;
+    font-size: 8pt;
+    line-height: 1.3;
+    margin-bottom: 4px;
+    color: #2d2d2d;
+}
+
+.critic {
+    font-style: italic;
+    font-size: 8pt;
+    color: #444;
+    margin-bottom: 4px;
+}
+
+.stars {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.star-icons img {
+    width: 8px;
+    height: 8px;
+    vertical-align: middle;
+}
+
+.rating-num {
+    font-weight: bold;
+    font-size: 8pt;
+}
+
+/* Sidebar - 250px */
+#sidebar {
+    float: right;
+    width: 242px;
+    background-color: #A2B964;
+    padding: 8px;
+    font: 8pt Arial, sans-serif;
+    border-radius: 12px;
+    margin-top: 0;
+    border: 1px solid #8b9a4a;
+    color: #2d2d2d;
+}
+
+.section {
+    margin-bottom: 8px;
+}
+
+.section h3 {
+    font-size: 9pt;
+    font-weight: bold;
+    color: #ff4444;
+    margin-bottom: 4px;
+    border-bottom: 1px solid #8b0000;
+    padding-bottom: 2px;
+}
+
+.section dl {
+    margin: 0;
+}
+
+.section dt {
+    font-weight: bold;
+    color: #2d2d2d;
+    font-size: 8pt;
+    float: left;
+    margin-right: 4px;
+}
+
+.section dd {
+    margin: 0 0 3px 0;
+    color: #333;
+    font-size: 8pt;
+}
+
+.section p {
+    margin-bottom: 2px;
+    font-size: 8pt;
+    color: #333;
+}
+
+.section p strong {
+    color: #2d2d2d;
+}
+
+/* Social Icons */
+#social {
+    margin: 6px 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#social a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 5px;
+}
+
+#social img {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+}
+
+/* Trailer Button */
+#trailer-btn {
+    display: block;
+    background-color: #8b0000;
+    color: #fff;
+    padding: 6px 16px;
+    text-decoration: none;
+    border-radius: 20px;
+    font-size: 8pt;
+    font-weight: bold;
+    text-align: center;
+    width: 100px;
+    margin: 6px auto 0 auto;
+    transition: background-color 0.3s ease;
+}
+
+#trailer-btn:hover {
+    background-color: #cc0000;
+}
+
+/* Footer */
+#footer {
+    width: 800px;
+    margin: 10px auto 0 auto;
+    background-color: #0d0d0d;
+    color: #fff;
+    text-align: center;
+    padding: 5px;
+    font-size: 9pt;
+    clear: both;
+    border-top: 2px solid #8b0000;
+}
+
+/* Validator Links */
+#validators {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+}
+
+#validators a {
+    display: inline-block;
+    margin-left: 5px;
+}
+
+#validators img {
+    height: 31px;
+    border: 0;
+}
+
+/* === BONUS: CSS Animation - Rating fade-in on page load === */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+#rating-badge img {
+    animation: fadeInUp 1.2s ease forwards;
+}
+
+/* === BONUS: Responsive Layout === */
+@media screen and (max-width: 768px) {
+    #banner, #page, #footer {
+        width: 100%;
+    }
+
+    #page {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #content {
+        float: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: center;
+        padding: 8px;
+    }
+
+    #left-panel {
+        width: 100%;
+        text-align: center;
+    }
+
+    #posters {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .poster {
+        float: none;
+    }
+
+    #reviews {
+        width: 100%;
+        margin: 8px 0;
+    }
+
+    #sidebar {
+        float: none;
+        width: 100%;
+        border-radius: 12px;
+        margin-top: 10px;
+    }
+
+    #footer {
+        width: 100%;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #reviews {
+        grid-template-columns: 1fr;
+    }
+
+    #rating-badge img {
+        width: 150px;
+    }
+
+    .poster img {
+        width: 50px;
+        height: 72px;
+    }
+
+    .poster {
+        width: 54px;
+    }
+}
+
+/* === BONUS: Print Styles === */
+@media print {
+    body {
+        background: #fff;
+        font-size: 10pt;
+    }
+
+    #banner, #validators, #social, #trailer-btn, #footer {
+        display: none;
+    }
+
+    #page {
+        width: 100%;
+    }
+
+    #content {
+        float: none;
+        width: 100%;
+        border: 1px solid #ccc;
+        flex-direction: column;
+    }
+
+    #left-panel {
+        width: 100%;
+    }
+
+    #reviews {
+        width: 100%;
+        background: #eee;
+        margin: 0;
+    }
+
+    #sidebar {
+        float: none;
+        width: 100%;
+        background: #ddd;
+        margin-top: 10px;
+    }
+
+    .review-box {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
+
+/* === BONUS: Dark Mode Toggle === */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #2d2d2d;
+    --sidebar-bg: #A2B964;
+    --content-bg: #ffffff;
+    --review-bg: #ffffff;
+    --footer-bg: #17181a;
+    --border-color: gray;
+}
+
+body.dark-mode {
+    --bg-color: #1a1a1a;
+    --text-color: #e0e0e0;
+    --sidebar-bg: #3a4a20;
+    --content-bg: #2a2a2a;
+    --review-bg: #333333;
+    --footer-bg: #000000;
+    --border-color: #555;
+}
+
+body.dark-mode {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+body.dark-mode #content {
+    background-color: var(--content-bg);
+    border-color: var(--border-color);
+}
+
+body.dark-mode #left-panel {
+    background-color: var(--content-bg);
+}
+
+body.dark-mode .review-box {
+    background-color: var(--review-bg);
+    color: var(--text-color);
+}
+
+body.dark-mode .quote {
+    color: var(--text-color);
+}
+
+body.dark-mode .critic {
+    color: #aaa;
+}
+
+body.dark-mode #sidebar {
+    background-color: var(--sidebar-bg);
+    color: var(--text-color);
+}
+
+body.dark-mode .section h3 {
+    color: var(--text-color);
+    border-color: #555;
+}
+
+body.dark-mode .section dt,
+body.dark-mode .section dd,
+body.dark-mode .section p,
+body.dark-mode .section p strong {
+    color: var(--text-color);
+}
+
+body.dark-mode #footer {
+    background-color: var(--footer-bg);
+}
+
+body.dark-mode .poster span {
+    color: var(--text-color);
+}
+
+#dark-toggle {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    z-index: 1000;
+    background: #8b0000;
+    color: #fff;
+    border: 1px solid #cc0000;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 8pt;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+#dark-toggle:hover {
+    background: #cc0000;
+}
+
+body.dark-mode #dark-toggle {
+    background: #f5f0e1;
+    color: #8b0000;
+    border-color: #8b0000;
+}
